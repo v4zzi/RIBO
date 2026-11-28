@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8192941359646146182}
   - component: {fileID: 4609335314241637078}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -98,7 +98,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7261656489888665405}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 9044098769389449155}
   - component: {fileID: 1886778710592201539}
   - component: {fileID: 8883160216167535866}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -212,7 +212,7 @@ GameObject:
   - component: {fileID: 131147316259473602}
   - component: {fileID: 5788349347871603988}
   - component: {fileID: 6192788257365808191}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -318,7 +318,10 @@ GameObject:
   - component: {fileID: 5997590017587064736}
   - component: {fileID: -7309930126764569411}
   - component: {fileID: 6873784244324994546}
-  m_Layer: 0
+  - component: {fileID: 2818883538691905434}
+  - component: {fileID: -8178262111215067517}
+  - component: {fileID: 6819538005220946293}
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -536,7 +539,7 @@ MonoBehaviour:
   currentHealth: 0
   healthSlider: {fileID: 4609335314241637078}
   healthBarRoot: {fileID: 3575293436927154543}
-  hideBarWhenFull: 0
+  hideBarWhenFull: 1
 --- !u!114 &6873784244324994546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -555,6 +558,75 @@ MonoBehaviour:
   ammoAmount: 15
   spawnOffset: {x: 0, y: 0.25, z: 0}
   dropUpwardForce: 3
+--- !u!114 &2818883538691905434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6938695979529545003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efe0a1deb74c3489a2b8d5b4cebcd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PossessableBody
+  controlScripts:
+  - {fileID: -8178262111215067517}
+  - {fileID: 6819538005220946293}
+  aiScripts:
+  - {fileID: -7309930126764569411}
+  - {fileID: 5997590017587064736}
+  cameraFollowTarget: {fileID: 4863746660295016897}
+  startsPossessed: 0
+--- !u!114 &-8178262111215067517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6938695979529545003}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d612ec32f4e919548a1438e4cc3ca57a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat2D
+  playerMovement: {fileID: 6819538005220946293}
+  firePoint: {fileID: 7115361596475629603}
+  projectilePrefab: {fileID: 8983772704225540211, guid: 4bd985eb316c67543b0a9c384a04fe42, type: 3}
+  maxHealth: 100
+  currentHealth: 100
+  magazineSize: 10
+  currentAmmo: 10
+  reserveAmmo: 30
+  fireCooldown: 0.2
+  projectileSpeed: 16
+--- !u!114 &6819538005220946293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6938695979529545003}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 361ad72406c48414fa4347d618f3babc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  rb: {fileID: 2596559150773057283}
+  anim: {fileID: 0}
+  isFacingRight: 1
+  moveSpeed: 8
+  jumpForce: 12
+  customGravity: 35
+  fallMultiplier: 2.5
+  coyoteTime: 0.15
+  jumpBufferTime: 0.15
+  groundCheck: {fileID: 2270671598005553931}
+  checkRadius: 0.65
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  isGrounded: 1
 --- !u!1 &6968372823861249271
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,7 +638,7 @@ GameObject:
   - component: {fileID: 5654652694709985353}
   - component: {fileID: 5261539199394369581}
   - component: {fileID: 7145326386925047545}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -639,7 +711,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2270671598005553931}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -655,7 +727,7 @@ Transform:
   m_GameObject: {fileID: 8581365221965333690}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.696, z: 0}
+  m_LocalPosition: {x: 0, y: -0.74, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -670,7 +742,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7115361596475629603}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

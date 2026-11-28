@@ -44,14 +44,12 @@ public class EnemyLootDrop2D : MonoBehaviour
         Vector3 spawnPos = transform.position + spawnOffset;
         GameObject droppedAmmo = Instantiate(ammoPickupPrefab, spawnPos, Quaternion.identity);
 
-        // Configura la cantidad de munición si el pickup usa Pickup2D
         Pickup2D pickup = droppedAmmo.GetComponent<Pickup2D>();
         if (pickup != null)
         {
             pickup.SetAmount(ammoAmount);
         }
 
-        // Pequeño impulso hacia arriba para que el drop se note en el escenario
         Rigidbody2D rb = droppedAmmo.GetComponent<Rigidbody2D>();
         if (rb != null && dropUpwardForce > 0f)
         {

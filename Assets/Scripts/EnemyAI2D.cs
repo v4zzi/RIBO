@@ -98,7 +98,6 @@ public class EnemyAI2D : MonoBehaviour
 
     private void Attack()
     {
-        // Mirar siempre hacia el jugador al atacar
         float toPlayerX = player.position.x - transform.position.x;
         if (Mathf.Abs(toPlayerX) > 0.01f)
         {

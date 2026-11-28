@@ -36,7 +36,6 @@ public class EnemyHealth2D : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Evita que la barra se invierta o gire cuando el enemigo hace Flip en Y
         if (healthBarRoot != null)
         {
             healthBarRoot.rotation = Quaternion.identity;

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerCombat2D : MonoBehaviour
 {
@@ -136,11 +137,17 @@ public class PlayerCombat2D : MonoBehaviour
         isDead = true;
 
         Debug.Log("RIBO ha muerto.");
-        gameObject.SetActive(false);
+        RestartScene();
+
     }
 
     private void NotifyStatsChanged()
     {
         OnStatsChanged?.Invoke(currentHealth, maxHealth, currentAmmo, magazineSize, reserveAmmo);
+    }
+    public void RestartScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
