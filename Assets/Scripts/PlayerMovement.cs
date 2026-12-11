@@ -1,4 +1,3 @@
-using UnityEditor.Tilemaps;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -8,7 +7,6 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField]
     private bool isFacingRight = true;
-
 
     [Header("Movimiento Horizontal")]
     [Tooltip("Velocidad de desplazamiento lateral del personaje.")]
@@ -42,21 +40,29 @@ public class PlayerMovement : MonoBehaviour
 
     private float verticalVelocity;
 
-
-    void Start()
+    void OnEnable()
     {
-        rb = GetComponent<Rigidbody2D>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        if (anim == null) anim = GetComponent<Animator>();
 
         rb.gravityScale = 0f;
+        verticalVelocity = 0f;
     }
 
+    void OnDisable()
+    {
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocityY);
+        }
+    }
 
     void Update()
     {
         float moveInput = Input.GetAxisRaw("Horizontal");
         float horizontalVelocity = moveInput * moveSpeed;
 
-        if(rb.linearVelocityX > 0f && isFacingRight)
+        if (rb.linearVelocityX > 0f && isFacingRight)
         {
             Flip();
         }
@@ -65,9 +71,21 @@ public class PlayerMovement : MonoBehaviour
             Flip();
         }
 
-        AnimatorController();
+        // Protegido para que no congele al enemigo si no tiene Animator
+        if (anim != null)
+        {
+            AnimatorController();
+        }
 
+        // Protegido para que no congele al enemigo si falta groundCheck
+        if (groundCheck != null)
+        {
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer);
+        }
+        else
+        {
+            isGrounded = true;
+        }
 
         if (isGrounded)
         {
@@ -75,12 +93,12 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            coyoteTimeCounter -= Time.deltaTime; 
+            coyoteTimeCounter -= Time.deltaTime;
         }
 
         if (Input.GetButtonDown("Jump"))
         {
-            jumpBufferCounter = jumpBufferTime; 
+            jumpBufferCounter = jumpBufferTime;
         }
         else
         {
@@ -90,10 +108,9 @@ public class PlayerMovement : MonoBehaviour
         if (coyoteTimeCounter > 0f && jumpBufferCounter > 0f)
         {
             verticalVelocity = jumpForce;
-            coyoteTimeCounter = 0f; 
-            jumpBufferCounter = 0f; 
+            coyoteTimeCounter = 0f;
+            jumpBufferCounter = 0f;
         }
-
 
         if (isGrounded && verticalVelocity <= 0f)
         {
@@ -101,7 +118,6 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-    
             float currentGravity = customGravity;
             if (verticalVelocity < 0)
             {
@@ -112,10 +128,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         rb.linearVelocity = new Vector2(horizontalVelocity, verticalVelocity);
-
-      
     }
-
 
     private void OnDrawGizmosSelected()
     {
@@ -138,9 +151,5 @@ public class PlayerMovement : MonoBehaviour
         bool isFalling = verticalVelocity < 0;
         bool isJumping = verticalVelocity > 1;
         anim.SetBool("isMoving", isMoving);
-        anim.SetBool("isFalling", isFalling);
-        anim.SetBool("isJumping", isJumping);
-        anim.SetBool("isGrounded", isGrounded);
     }
-
 }

@@ -3801,6 +3801,7 @@ MonoBehaviour:
   possessableLayer:
     serializedVersion: 2
     m_Bits: 64
+  hudController: {fileID: 524244999}
   cameraTransform: {fileID: 0}
   cameraOffset: {x: 0, y: 0, z: 0}
   cinemachineCam: {fileID: 1158879659}

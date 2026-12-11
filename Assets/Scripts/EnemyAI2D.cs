@@ -30,28 +30,40 @@ public class EnemyAI2D : MonoBehaviour
 
     private void Awake()
     {
-        if (rb == null)
-            rb = GetComponent<Rigidbody2D>();
-
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
         enemyHealth = GetComponent<EnemyHealth2D>();
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        startPos = transform.position;
-
-        if (player == null)
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
         {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
-            if (p != null) player = p.transform;
+            rb.gravityScale = 1f;
+            rb.linearVelocity = Vector2.zero;
         }
+
+        startPos = transform.position;
+        isFacingRight = Mathf.Cos(transform.eulerAngles.y * Mathf.Deg2Rad) >= 0f;
+        FindCurrentPlayer();
+    }
+
+    public void FindCurrentPlayer()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        player = (p != null && p != gameObject) ? p.transform : null;
     }
 
     private void Update()
     {
         if (enemyHealth != null && enemyHealth.CurrentHealth <= 0) return;
-        
-        if (player == null) return;
+
+        // Si el objetivo cambió de tag tras una transferencia, buscamos al nuevo "Player"
+        if (player == null || !player.CompareTag("Player") || player == transform)
+        {
+            FindCurrentPlayer();
+            if (player == null) return;
+        }
 
         float dist = Vector2.Distance(transform.position, player.position);
 
@@ -122,14 +134,8 @@ public class EnemyAI2D : MonoBehaviour
 
     private void FaceDirection(float dirX)
     {
-        if (dirX > 0f && !isFacingRight)
-        {
-            Flip();
-        }
-        else if (dirX < 0f && isFacingRight)
-        {
-            Flip();
-        }
+        if (dirX > 0f && !isFacingRight) Flip();
+        else if (dirX < 0f && isFacingRight) Flip();
     }
 
     private void Flip()

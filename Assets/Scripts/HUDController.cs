@@ -55,4 +55,25 @@ public class HUDController : MonoBehaviour
             ammoText.text = $"Balas: {currentAmmo} / {reserveAmmo}";
         }
     }
+    public void SetTargetCombat(PlayerCombat2D newCombat)
+    {
+        if (playerCombat != null)
+        {
+            playerCombat.OnStatsChanged -= UpdateHUD;
+        }
+
+        playerCombat = newCombat;
+
+        if (playerCombat != null)
+        {
+            playerCombat.OnStatsChanged += UpdateHUD;
+            UpdateHUD(
+                playerCombat.CurrentHealth,
+                playerCombat.MaxHealth,
+                playerCombat.CurrentAmmo,
+                playerCombat.MagazineSize,
+                playerCombat.ReserveAmmo
+            );
+        }
+    }
 }

@@ -16,15 +16,20 @@ public class PossessableBody : MonoBehaviour
 
     public bool IsPossessed { get; private set; }
     public Transform CameraTarget => cameraFollowTarget != null ? cameraFollowTarget : transform;
+    public PlayerCombat2D Combat { get; private set; }
 
     private void Awake()
     {
+        Combat = GetComponent<PlayerCombat2D>();
         SetPossessed(startsPossessed);
     }
 
     public void SetPossessed(bool possessed)
     {
         IsPossessed = possessed;
+
+        // Cambia el Tag para que balas, pickups, metas y enemigos reconozcan al nuevo jugador
+        gameObject.tag = possessed ? "Player" : "Enemy";
 
         if (controlScripts != null)
         {

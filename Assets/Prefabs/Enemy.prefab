@@ -625,7 +625,7 @@ MonoBehaviour:
   checkRadius: 0.65
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   isGrounded: 1
 --- !u!1 &6968372823861249271
 GameObject:

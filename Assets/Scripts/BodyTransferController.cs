@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem; 
-using Unity.Cinemachine; 
+using Unity.Cinemachine;
 
 public class BodyTransferController : MonoBehaviour
 {
@@ -8,26 +7,28 @@ public class BodyTransferController : MonoBehaviour
     [SerializeField] private PossessableBody currentBody;
 
     [Header("Detección de Transferencia")]
-    [SerializeField] private float transferRadius = 2.5f;
+    [SerializeField] private float transferRadius = 4f;
     [SerializeField] private LayerMask possessableLayer;
 
-    [Header("Cámara")]
+    [Header("Referencias de UI y Cámara")]
+    [SerializeField] private HUDController hudController;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Vector3 cameraOffset = new Vector3(0f, 1.5f, -10f);
-    [SerializeField] private CinemachineCamera cinemachineCam; 
+    [SerializeField] private CinemachineCamera cinemachineCam;
 
     private void Start()
     {
         if (currentBody != null)
         {
             currentBody.SetPossessed(true);
-            UpdateCameraTarget();
+            UpdateCameraAndHUD();
         }
     }
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        // Usamos el mismo sistema de Input que PlayerMovement y PlayerCombat2D
+        if (Input.GetKeyDown(KeyCode.E))
         {
             TryTransferBody();
         }
@@ -47,23 +48,32 @@ public class BodyTransferController : MonoBehaviour
         if (currentBody == null) return;
 
         PossessableBody bestTarget = FindClosestBody();
-        if (bestTarget == null || bestTarget == currentBody) return;
+        if (bestTarget == null || bestTarget == currentBody)
+        {
+            Debug.Log("No se encontró ningún PossessableBody válido dentro del radio/capa.");
+            return;
+        }
 
         currentBody.SetPossessed(false);
 
         currentBody = bestTarget;
         currentBody.SetPossessed(true);
 
-        UpdateCameraTarget();
+        UpdateCameraAndHUD();
     }
 
-    private void UpdateCameraTarget()
+    private void UpdateCameraAndHUD()
     {
         if (currentBody == null) return;
 
         if (cinemachineCam != null)
         {
             cinemachineCam.Follow = currentBody.CameraTarget;
+        }
+
+        if (hudController != null && currentBody.Combat != null)
+        {
+            hudController.SetTargetCombat(currentBody.Combat);
         }
     }
 
